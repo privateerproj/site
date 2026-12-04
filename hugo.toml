@@ -2,7 +2,7 @@ baseURL = "/"
 languageCode = "en"
 title = "Privateer Docs"
 enableRobotsTXT = true
-disableKinds = ["RSS"]
+disableKinds = ["RSS", "taxonomy", "term"]
 
 [build]
   noJSConfigInAssets = true
@@ -10,7 +10,6 @@ disableKinds = ["RSS"]
 [params]
   repoURL = "https://github.com/privateerproj"
   meridianURL = "https://meridian.revanite.io/"
-  # TODO: replace with the real Privateer Slack invite link
   slackURL = "https://openssf.slack.com/archives/C0C78K9DB1A"
   linkedinURL = "https://www.linkedin.com/company/privateerproj/"
   brandLogo = "logo/patches-head.png"
