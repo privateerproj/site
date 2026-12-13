@@ -5,7 +5,7 @@ weight: 4
 aliases: [/developer-reference/plugin-catalog/]
 ---
 
-Plugins are standalone binaries distributed independently from Core. Published plugins live on [grc.store](https://hub.grc.store), which serves each one as a signed OCI artifact; `pvtr install <namespace>/<plugin_id>` verifies the signature before installing. Run `pvtr list --installable` to see what is published. Install details are in the [CLI reference](/reference/cli/#pvtr-install).
+Plugins are standalone binaries distributed independently from Core. Published plugins live on [grc.store](https://grc.store/), which serves each one as a signed OCI artifact; `pvtr install <namespace>/<plugin_id>` verifies the signature before installing. Run `pvtr list --installable` to see what is published. Install details are in the [CLI reference](/reference/cli/#pvtr-install).
 
 **Finding plugins:**
 

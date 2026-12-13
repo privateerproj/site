@@ -66,7 +66,7 @@ A run over several plugins exits with the most severe code among them. An applic
 
 ## pvtr install
 
-Pulls a plugin from [grc.store](https://hub.grc.store) as a signed OCI artifact, verifies its signature, signer identity and digests, and only then writes it to the binaries path. Takes the plugin's `<namespace>/<plugin_id>` coordinate, optionally pinned with `@<version>` (default: latest). A bare name without a namespace is rejected. The coordinate is also the value of `plugin` in the [config](/reference/configuration/#target-settings).
+Pulls a plugin from [grc.store](https://grc.store/) as a signed OCI artifact, verifies its signature, signer identity and digests, and only then writes it to the binaries path. Takes the plugin's `<namespace>/<plugin_id>` coordinate, optionally pinned with `@<version>` (default: latest). A bare name without a namespace is rejected. The coordinate is also the value of `plugin` in the [config](/reference/configuration/#target-settings).
 
 ```bash
 pvtr install openssf/github-repo

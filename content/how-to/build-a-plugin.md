@@ -206,7 +206,7 @@ is a successful run from the plugin's point of view. Every code is listed in the
 
 ## Step 8: Publish to grc.store
 
-Users install plugins from [grc.store](https://hub.grc.store) with
+Users install plugins from [grc.store](https://grc.store/) with
 `pvtr install <namespace>/<plugin_id>`. To publish there:
 
 1. Set `Publisher` and `License` on the orchestrator in `main.go`. `Publisher`
