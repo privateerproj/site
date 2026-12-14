@@ -191,14 +191,19 @@ with a message naming the id.
 ## Step 7: Run under pvtr
 
 ```bash
-pvtr install --local ./my-plugin     # installs as local/my-plugin
+go build -o MyService .              # name the binary after --service-name from step 1
+pvtr install --local ./MyService     # installs as local/MyService
 pvtr list --installed                # confirm it is discovered
 pvtr run -c config.yml
 ```
 
 Under `pvtr`, the target's `plugin` value is the installed coordinate,
-`local/my-plugin`. A binary copied into the binaries path by hand is not
-discovered.
+`local/MyService`. `pvtr install --local` takes the name from the binary's
+file name, and the generated `config.yml` has `plugin: local/MyService`, so
+build with `-o MyService` to match it. The `my-plugin` binary from step 6
+would install as `local/my-plugin`, and `pvtr run` would fail with
+`requested plugin that is not installed: local/MyService`. A binary copied
+into the binaries path by hand is not discovered.
 
 `pvtr run` exits `1` when the run completed and some assessments failed; that
 is a successful run from the plugin's point of view. Every code is listed in the
