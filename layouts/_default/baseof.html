@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ .Title }} · Privateer Docs</title>
-<meta name="description" content="{{ .Description | default .Summary }}">
+<title>{{ if .IsHome }}{{ .Site.Params.homeTitle | default .Site.Title }}{{ else }}{{ .Title }} · Privateer Docs{{ end }}</title>
+<meta name="description" content="{{ .Description | default .Summary | default .Site.Params.description }}">
 <link rel="stylesheet" href="{{ "style.css" | relURL }}">
 <script>try{if(localStorage.getItem('pvtr-theme')==='dark'||(!localStorage.getItem('pvtr-theme')&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 {{ partial "header.html" . }}
 <div class="drawer-backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Documentation navigation">
