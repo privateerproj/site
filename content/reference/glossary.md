@@ -59,7 +59,7 @@ The block in your config file that says what to check against. It names one or m
 <details>
 <summary>Applicability</summary>
 
-A filter inside the policy that selects which controls from a catalog apply to your target. For example, `Maturity Level 1` in the OSPS Baseline selects only the entry-level controls. Controls outside the filter are not evaluated.
+A filter inside the policy that selects which controls from a catalog apply to your target. For example, `maturity-1` in the OSPS Baseline selects only the entry-level controls. Controls outside the filter are not evaluated.
 
 </details>
 

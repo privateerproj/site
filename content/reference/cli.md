@@ -62,7 +62,7 @@ File locations and structure are in the [output schema](/reference/output-schema
 | 4 | Bad config or flags, including a policy catalog the plugin does not provide |
 | 5 | No assessments ran, for example a config that requests no plugins |
 
-A run over several plugins exits with the most severe code among them. An applicability value the plugin does not recognise is not caught: every requirement is `Not Applicable` and the run exits `0` (see [policy](/reference/configuration/#policy)). `1` is a successful run from the plugin's point of view; read the log, not just the code.
+A run over several plugins exits with the most severe code among them. An applicability value that matches no requirement exits `4` with a plugin built on privateer-sdk v1.36.0 or later, and `0` with an older one (see [policy](/reference/configuration/#policy)). `1` is a successful run from the plugin's point of view; read the log, not just the code.
 
 ## pvtr install
 

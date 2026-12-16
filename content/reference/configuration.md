@@ -23,7 +23,7 @@ policy:
   catalogs:
     - osps-baseline
   applicability:
-    - Maturity Level 1
+    - maturity-1
 
 # Global variables: available to all targets
 vars:
@@ -44,7 +44,7 @@ targets:
       catalogs:
         - osps-baseline
       applicability:
-        - Maturity Level 1
+        - maturity-1
 ```
 
 ## Top-level settings
@@ -107,10 +107,10 @@ policy:
   catalogs:
     - osps-baseline       # control catalog ID
   applicability:
-    - Maturity Level 1    # applicability tier filter
+    - maturity-1          # applicability value used by the catalog's requirements
 ```
 
-Policy is required for every target: after fallback, both `catalogs` and `applicability` must be non-empty, or the plugin rejects the config at startup and `pvtr run` exits `3`. Each field falls back independently: a target that sets only `catalogs` still inherits the global `applicability`, and vice versa. Within a field, the target value fully replaces the global list; lists are never merged. A catalog the plugin does not provide stops the run with exit code `4`. An applicability value the plugin does not recognise is not an error: every requirement is reported `Not Applicable` and the run exits `0`, so check the plugin's documentation for its exact values.
+Policy is required for every target: after fallback, both `catalogs` and `applicability` must be non-empty, or the plugin rejects the config at startup and `pvtr run` exits `3`. Each field falls back independently: a target that sets only `catalogs` still inherits the global `applicability`, and vice versa. Within a field, the target value fully replaces the global list; lists are never merged. A catalog the plugin does not provide stops the run with exit code `4`. Use the applicability values that the catalog's requirements use, such as `maturity-1` in the OSPS Baseline, and not a group's title, such as `Maturity Level 1`. If no value matches any requirement of a requested catalog, a plugin built on privateer-sdk v1.36.0 or later stops before any step runs, and `pvtr run` exits `4`. The message names the catalog and the values its requirements use. A plugin built on an older SDK does not catch this: every requirement is reported `Not Applicable` and the run exits `0`.
 
 ## invasive flag
 

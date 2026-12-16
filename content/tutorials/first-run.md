@@ -86,7 +86,7 @@ targets:
       catalogs:
         - osps-baseline
       applicability:
-        - Maturity Level 1
+        - maturity-1
 ```
 
 The file has no token in it. You will pass the token in the next step, so it never lands in a file.
