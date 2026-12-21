@@ -17,12 +17,14 @@ output: json
 
 This writes `my-github-repo.json` in place of `my-github-repo.yaml`. The [CLI reference](/reference/cli/#output-formats) lists every format and the file each one writes; `pvtr run -o <format>` overrides the config for one run. SARIF output is compatible with the GitHub Security tab, see [SARIF upload for the GitHub Security tab](/how-to/run-in-github-actions/#sarif-upload-for-the-github-security-tab) for how to upload it.
 
-## Suppressing terminal output
+## Terminal output
 
-To suppress all non-essential log output to the terminal without changing your log level setting, use the `--silent` flag at runtime:
+pvtr logs at `error` level by default, so a run where every check passes prints nothing, and the results are written to disk either way. To see each check as it runs, raise the level with `-l`:
 
 ```bash
-pvtr run -c config.yml --silent
+pvtr run -c config.yml -l info
 ```
 
-This is useful in CI environments where you want clean pipeline output but still want full results written to disk.
+The [CLI reference](/reference/cli/#global-flags) lists the levels.
+
+`pvtr run --silent` is deprecated and does nothing: the output is the same with and without it, and newer releases print a warning. Use `--loglevel` instead.

@@ -38,7 +38,6 @@ pvtr run --loglevel debug -w ./results -o json
 | `--write-directory` | `-w` | `evaluation_results` | Output directory for result files |
 | `--include-payload` |  | `false` | Include the raw evaluated payload in the results (large; useful for tracing) |
 | `--concurrency` |  | `1` | Plugins to run in parallel; `0` means one per CPU |
-| `--silent` |  | `false` | Suppress all non-essential terminal output |
 
 ### Output formats
 
