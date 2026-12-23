@@ -144,7 +144,8 @@ The generated plugin compiles as emitted, with every requirement bound to a `Not
 ```text
 my-plugin/
   main.go                          # orchestrator wiring; Publisher and License are set here
-  go.mod                           # pins privateer-sdk and go-gemara; no go.sum, so run go mod tidy first
+  go.mod                           # pins privateer-sdk and go-gemara
+  go.sum                           # checksums for the pinned modules
   data/
     data_collection.go             # Payload and Loader
     catalogs/catalog_<id>_<ver>.yaml  # the source catalog, vendored in the binary

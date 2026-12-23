@@ -17,6 +17,9 @@ when this page and that repo disagree, the repo is current.
 * Go at the version in the generated `go.mod` (1.26 or later)
 * `pvtr` 0.23 or later
 * A Gemara Layer 2 control catalog, YAML or JSON, as a file or URL
+* `git` and network access to GitHub: `pvtr generate-plugin` fetches the plugin templates from
+  [plugin-generator-templates](https://github.com/privateerproj/plugin-generator-templates)
+  (pass `--local-templates` to use a local copy instead)
 
 ## Step 1: Generate the scaffold
 
@@ -35,9 +38,9 @@ cd my-plugin
 go mod tidy && go build ./... && go vet ./...
 ```
 
-A generated plugin ships no `go.sum`, so `go mod tidy` is always the first
-command. Do not run `generate-plugin` over an existing plugin; it overwrites
-every file.
+The generated plugin includes a `go.sum`, and `go mod tidy` leaves it unchanged
+on a fresh scaffold. Run it anyway after you add dependencies. Do not run
+`generate-plugin` over an existing plugin; it overwrites every file.
 
 ## Step 2: Review the generated structure
 
@@ -186,7 +189,10 @@ go build -o my-plugin .
 Results land in `evaluation_results/my-target/my-target.yaml`. Check that every
 requirement shows `steps-executed` of at least 1 and a result other than
 `Unknown`. A requirement with no chain in the map is reported as `Unknown`
-with a message naming the id.
+with a message naming the id. On a fresh scaffold, before you replace any
+`NotImplemented` bindings, every requirement reports `result: Not Run` with the
+message `Not implemented`, and each control above it reports `Not Run` with no
+message. That is expected.
 
 ## Step 7: Run under pvtr
 
