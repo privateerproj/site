@@ -17,7 +17,7 @@ Choose the option that matches your platform:
 /bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/privateerproj/pvtr/main/install.sh)"
 ```
 
-The script handles the full installation automatically: it detects your OS and architecture, downloads the latest release binary, verifies the checksum, and adds `pvtr` to your PATH. No manual steps required.
+The script detects your OS and architecture, downloads the latest release binary, verifies the checksum, and installs `pvtr` to `~/.privateer/bin`. It then asks whether to add that directory to your PATH for bash, zsh or fish. The default is no, so answer `y`. If you decline, run it without a terminal, or use another shell, it only prints the line to add yourself and changes nothing. Pass `-y` to add it without asking. Open a new terminal afterwards so the change applies. If `pvtr version` still says command not found, see [pvtr: command not found](/how-to/troubleshoot/#pvtr-command-not-found).
 
 **Windows:** this script will not run in PowerShell, `/bin/bash` doesn't exist and `curl` is an alias for `Invoke-WebRequest`, which rejects the `-sSL` flags. Use Option 2 or Option 3 instead. (It does work inside WSL, since that's a Linux environment.)
 
