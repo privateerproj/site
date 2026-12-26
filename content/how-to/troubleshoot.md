@@ -48,6 +48,24 @@ Or set it in config:
 binaries-path: /opt/pvtr-plugins
 ```
 
+## The run stops with "missing required variables: [token]"
+
+The plugin needs a GitHub token and none reached it. `pvtr run` exits with code `3` and prints an error like this:
+
+```text
+Error from my-repo: plugin my-repo: failed to setup config: missing required variables: [token]+mob10: privateer plugin runtime error
+```
+
+Pass the token in the `PVTR_VARS_TOKEN` environment variable on the same command, as in [step 4 of the first-run tutorial](/tutorials/first-run/):
+
+```bash
+PVTR_VARS_TOKEN=your_github_token pvtr run -c config.yml
+```
+
+## The run stops with "401 Bad credentials"
+
+GitHub rejected the token. It is mistyped, expired or revoked. `pvtr run` exits with code `3` and the log lines include `401 Bad credentials`. Create a new [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) that can read the repository, and run again.
+
 ## No output files
 
 Verify in config:
@@ -62,6 +80,8 @@ Then increase verbosity to identify the failure:
 ```bash
 pvtr run -c config.yml --loglevel debug
 ```
+
+If the target folder holds `<target>.log` but no `<target>.yaml`, the run failed before it finished. The two token errors above do this. Read the log first.
 
 ## Policy validation error at startup
 

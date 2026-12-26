@@ -43,7 +43,7 @@ Privateer runs its checks through plugins. Install the one that checks GitHub re
 pvtr install openssf/github-repo
 ```
 
-The output includes a line like this one. Warning lines about catalogs may follow it; the plugin carries its own copy, so you can ignore them.
+The output includes a line like this one. Lines starting with `Note:` about catalogs may follow it; the plugin carries its own copy, so you can ignore them.
 
 ```text
 Successfully installed openssf/github-repo:<version> (signed by keyless:https://token.actions.githubusercontent.com#https://github.com/ossf/pvtr-github-repo-scanner/.github/workflows/publish-plugin.yaml)
@@ -104,7 +104,7 @@ The run takes a few seconds. `pvtr` prints a line for each requirement that fail
 ```text
 2026-11-13T20:34:16.206-0600 [ERROR] OSPS-BR-07.01: GitHub reports secret scanning and push protection are both disabled
 ...
-2026-11-13T20:34:16.207-0600 [ERROR] > my-repo_osps-baseline: 9 Passed, 26 Warnings, 6 Failed, 41 Possible
+2026-11-13T20:34:16.207-0600 [ERROR] > my-repo_osps-baseline: 9 Passed, 2 Warnings, 5 Failed, 25 Not Applicable, 41 Possible
 ```
 
 The `[ERROR]` label marks a failed requirement in your repository, not a problem with the run.
