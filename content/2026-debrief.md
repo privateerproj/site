@@ -29,16 +29,16 @@ We also added AI, carefully. It’s optional, and it helps with evidence that or
 
 ## Put to work on open source
 
-One Privateer plugin [checks GitHub repositories](https://github.com/ossf/pvtr-github-repo-scanner) against the [Open Source Project Security (OSPS) Baseline](https://baseline.openssf.org). Every requirement in the Baseline versions it includes now has a check, although some still need a person to confirm the result. The same scanner powers the security results in [LFX Insights](https://insights.linuxfoundation.org/).
+Other projects build on Privateer too. OpenSSF’s ORBIT Working Group maintains a [GitHub repository scanner](https://github.com/ossf/pvtr-github-repo-scanner), built as a Privateer plugin, that checks repositories against the [Open Source Project Security (OSPS) Baseline](https://baseline.openssf.org). It’s governed independently of Privateer, though the two share maintainers. Every requirement in the Baseline versions it includes now has a check, although some still need a person to confirm the result. The same scanner powers the security results in [LFX Insights](https://insights.linuxfoundation.org/).
 
 ## Part of something bigger
 
-Privateer is one of several projects that are maintained together. **Gemara** provides the shared format for requirements and results. **Common Cloud Controls** uses it to describe what secure cloud services look like, and the **OSPS Baseline** uses it to do the same for open source projects. **Privateer** tests whether real systems measure up.
+Privateer is one of several independent projects in the Gemara ecosystem. **Gemara** itself provides the shared format for requirements and results. **Common Cloud Controls** uses it to describe what secure cloud services look like, and the **OSPS Baseline** uses it to do the same for open source projects. **Privateer** takes in Gemara-compatible documents, tests whether real systems measure up, and writes its results as Gemara-compatible documents too.
 
 These projects share maintainers as well as a format, so what we learn in one quickly reaches the others.
 
 ## What’s next
 
-The move to community-led governance continues. We also want the Baseline’s more advanced checks to be as well tested as the entry-level ones. If there’s a system you’d like to evaluate, building a plugin is a great way to start.
+The move to community-led governance continues. If there’s a system you’d like to evaluate, building a plugin is a great way to start.
 
 Thank you to everyone who wrote code, reported bugs, reviewed changes and asked good questions this year. To join in, visit [privateerproj.com](https://privateerproj.com), pick up an issue [on GitHub](https://github.com/privateerproj), or say hello in \#privateer on the OpenSSF Slack.
