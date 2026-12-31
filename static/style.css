@@ -748,3 +748,19 @@ body.chat-open .chat-panel { display: flex; }
 .tldr-twist p { margin: 0; font-size: 15px; line-height: 1.6; }
 .tldr-twist code { font-family: var(--font-mono); font-size: 13px; }
 .tldr-next { margin-top: 40px; }
+
+/* ---------- Site notice ---------- */
+.notice {
+  position: fixed; right: 22px; bottom: 22px; z-index: 35; max-width: calc(100vw - 44px);
+  display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 20px;
+  border-radius: 10px; background: var(--accent); color: #fff; box-shadow: var(--shadow);
+}
+.notice[hidden] { display: none; }
+html.dark .notice { color: #07211d; }
+.notice a { color: inherit; font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.notice button {
+  display: grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 0; border-radius: 6px; background: none; color: inherit; cursor: pointer;
+}
+.notice svg { width: 18px; height: 18px; }
+.notice :focus-visible { outline-color: currentColor; }

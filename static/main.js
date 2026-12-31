@@ -132,6 +132,20 @@
     render(search(input.value.trim()), input.value.trim());
   });
 
+  /* ---------- Site notice: stays hidden once dismissed or followed ---------- */
+  var notice = document.getElementById('notice');
+  if (notice) {
+    var seen = null;
+    try { seen = localStorage.getItem(notice.dataset.key); } catch (e) {}
+    notice.hidden = !!seen;
+    notice.querySelectorAll('a, button').forEach(function (el) {
+      el.addEventListener('click', function () {
+        notice.hidden = true;
+        try { localStorage.setItem(notice.dataset.key, '1'); } catch (e) {}
+      });
+    });
+  }
+
   /* ---------- Copy buttons on code blocks and install commands ---------- */
   function copyText(text) {
     if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
