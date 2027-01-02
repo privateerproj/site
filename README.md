@@ -26,6 +26,17 @@ hugo --minify
 
 Output goes to `public/`.
 
+## Docker
+
+Build and run the site in a container:
+
+```bash
+docker build -t privateer-site .
+docker run -p 8080:80 privateer-site
+```
+
+Open `http://localhost:8080`.
+
 ## Deployment
 
 Pushes to `main` trigger the `Deploy to GitHub Pages` workflow (`.github/workflows/deploy.yml`), which builds and deploys automatically.
