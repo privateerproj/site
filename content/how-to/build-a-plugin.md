@@ -180,10 +180,13 @@ Run the binary directly to exercise the loader against a real target without
 ```bash
 cp example-config.yml config.yml     # fill in vars for a real target
 go build -o my-plugin .
-./my-plugin debug --target my-target -c config.yml -l debug
+./my-plugin debug --target myService1 -c config.yml -l debug
 ```
 
-Results land in `evaluation_results/my-target/my-target.yaml`. Check that every
+`myService1` is the target name in the generated `example-config.yml`. If you
+rename the target in the config, pass the new name to `--target`.
+
+Results land in `evaluation_results/myService1/myService1.yaml`. Check that every
 requirement shows `steps-executed` of at least 1 and a result other than
 `Unknown`. A requirement with no chain in the map is reported as `Unknown`
 with a message naming the id.
