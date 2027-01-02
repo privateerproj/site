@@ -9,7 +9,7 @@ disableKinds = ["RSS"]
 
 [params]
   repoURL = "https://github.com/privateerproj"
-  meridianURL = "https://meridian.revanite.io/"
+  shakedownURL = "https://shakedown.revanite.io/"
   # TODO: replace with the real Privateer Slack invite link
   slackURL = "https://openssf.slack.com/archives/C0C78K9DB1A"
   linkedinURL = "https://www.linkedin.com/company/privateerproj/"
@@ -35,10 +35,10 @@ disableKinds = ["RSS"]
     height = "35px"
     
   [[params.partners]]
-    name = "Meridian"
-    logo = "partners/meridian.png"
-    href = "https://meridian.revanite.io/"
-    height = "28px"  
+    name = "Shakedown"
+    logo = "partners/shakedown.svg"
+    href = "https://shakedown.revanite.io/"
+    height = "35px"  
 
   [[params.fits]]
     icon = "branch"

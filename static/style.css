@@ -509,7 +509,6 @@ html.dark .btn-primary { color: #07211d; }
 .logos a:hover { opacity: 1; filter: none; }
 .logos img { width: auto; object-fit: contain; }
 html.dark .logos a { filter: grayscale(1) brightness(10) contrast(0.9); opacity: 0.8; }
-html.dark .logos a[aria-label="Meridian"] { filter: invert(1); }
 html.dark .logos a:hover { opacity: 1; }
 .logos.tier-row  { gap: 12px 56px; }
 .logos.tier-grid { gap: 18px 44px; }
