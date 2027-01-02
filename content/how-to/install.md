@@ -35,7 +35,7 @@ Visit the [releases page](https://github.com/privateerproj/pvtr/releases) and do
 
 ```bash
 # Extract the archive
-tar xzf privateer_*.tar.gz
+tar xzf pvtr_*.tar.gz
 
 # Move the binary to a directory on your PATH
 mv pvtr /usr/local/bin/pvtr
@@ -85,7 +85,7 @@ pvtr version
 
 Use this option if you want to run the latest unreleased code or contribute to Privateer development.
 
-**Prerequisites:** Go 1.26 or later. Make is optional (used by the build scripts on macOS/Linux).
+**Prerequisites:** Go 1.27 or later (`go.mod` requires Go 1.27.4). Make is optional (used by the build scripts on macOS/Linux).
 
 **macOS / Linux:**
 
@@ -151,10 +151,10 @@ pvtr version
 * A **released binary** (install script, GitHub release, or Homebrew) prints its release version, e.g. `0.24.3`.
 * A **source build** prints `edge` (or `edge-dev` if you have uncommitted local changes). This is expected as source builds aren't stamped with a release number.
 
-For a full view of your installation, use `pvtr info`:
+For a full view of your installation, use `pvtr env`:
 
 ```bash
-pvtr info
+pvtr env
 ```
 
 Example output:
@@ -163,10 +163,10 @@ Example output:
 Binary:      C:\Users\Lucy\bin\pvtr.exe
 Config:      none
 Plugins Dir: C:\Users\Lucy\.privateer\bin
-Plugins:     plugins.json, pvtr-github-repo-scanner.exe
+Plugins:     openssf/github-repo@0.34.0
 Version:     edge-dev
 Commit:      3c8d139a413ce0ba2a1721036dbb6aba66a15d48
 Build Time:  2026-05-23T20:54:22Z
-Go Version:  go1.26.3
+Go Version:  go1.27.4
 OS/Arch:     windows/amd64
 ```

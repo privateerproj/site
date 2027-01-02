@@ -103,16 +103,33 @@ pvtr list --installable  # published on grc.store and not yet installed
 Prints a full snapshot of the runtime environment. Useful for debugging environment mismatches in CI.
 
 ```bash
-pvtr env    # also accessible as: pvtr info
+pvtr env
+pvtr env --json
 ```
 
-Output includes: binary path, config file path and whether it was found, plugins directory, discovered plugin names, version, commit hash, build time, Go version, and OS/architecture.
+Output includes: binary path, config file path and whether it was found, plugins directory, installed plugins (`<name>@<version>`), version, commit hash, build time, Go version, and OS/architecture. Use `pvtr info` to inspect a plugin's grc.store releases and signer identity instead.
+
+## pvtr info
+
+Shows what grc.store publishes for a plugin (its latest version, signed releases, and hub-declared signer identity) alongside any locally installed versions and the pinned signer identity in `plugins.json`. Nothing is installed or changed.
+
+```bash
+pvtr info openssf/github-repo
+pvtr info openssf/github-repo --json
+```
+
+| Flag | Default | Description |
+| --- | --- | --- |
+| `--json` | `false` | Print the plugin's details as JSON |
+
+Exits `0` when the plugin is published on grc.store, `1` when not found (the report is still printed), `3` on a hub or manifest error, and `4` on an invalid coordinate (such as a bare name without a namespace, or a coordinate with `@<version>`).
 
 ## pvtr version
 
 ```bash
 pvtr version            # prints version string only, e.g. 0.1.0
 pvtr version --verbose  # adds git commit hash and build timestamp
+pvtr version --json     # prints version, commit, and build time as JSON
 ```
 
 A version of `edge` means the binary was built from source without a release tag. Do not use edge builds in production pipelines.
