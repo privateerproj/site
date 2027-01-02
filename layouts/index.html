@@ -1,4 +1,5 @@
 {{ define "main" }}
+<main id="main">
 <section class="home-hero">
   <div class="home-hero-inner">
     <div class="home-hero-copy">
@@ -11,8 +12,9 @@
         <a class="btn btn-primary" href="{{ (site.GetPage "/tutorials/first-run").RelPermalink }}">Get started &rarr;</a>
         <a class="btn btn-ghost" href="{{ .Site.Params.repoURL }}" target="_blank" rel="noopener">View on GitHub</a>
       </div>
+      <div class="hero-install"><span class="dollar">$</span>/bin/bash -c "$(curl -sSL https://raw.githubusercontent.com/privateerproj/pvtr/main/install.sh)"</div>
     </div>
-    <div class="hero-mascot"><div class="glow"><img src="{{ .Site.Params.mascot | relURL }}" alt="Privateer mascot"></div></div>
+    <div class="hero-mascot"><div class="glow"><img src="{{ .Site.Params.mascot | relURL }}" alt="Privateer mascot" width="150" height="150" loading="eager"></div></div>
   </div>
 </section>
 
@@ -44,8 +46,25 @@
     </a>
     {{ end }}
   </div>
+</section>
+
+<section class="explore">
+  <div class="fits-head">
+    <h2>Start <span class="accent">here</span></h2>
+    <p>Four ways into the docs, depending on what you need right now.</p>
+  </div>
+  <div class="card-grid cols-4">
+    {{ range (where site.Sections "Type" "docs").ByWeight }}
+    <a class="card explore-card" href="{{ .RelPermalink }}">
+      <h3>{{ .LinkTitle }}</h3>
+      <p>{{ .Description }}</p>
+      {{ partial "icons/chevron.html" }}
+    </a>
+    {{ end }}
+  </div>
   <div class="fits-cta"><a class="btn btn-primary" href="{{ (site.GetPage "/library").RelPermalink }}">Explore Documentation &rarr;</a></div>
 </section>
+</main>
 {{ end }}
 
 {{ define "footer" }}

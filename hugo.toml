@@ -8,6 +8,8 @@ disableKinds = ["RSS"]
   noJSConfigInAssets = true
 
 [params]
+  description = "Privateer runs automated security and compliance checks from community plugins against published standards, and writes machine-readable reports."
+  homeTitle = "Privateer · Automated security and compliance checks"
   repoURL = "https://github.com/privateerproj"
   meridianURL = "https://meridian.revanite.io/"
   # TODO: replace with the real Privateer Slack invite link
