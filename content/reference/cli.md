@@ -16,7 +16,37 @@ The Privateer CLI is the `pvtr` binary. Every subcommand accepts the global flag
 | `--loglevel` | `-l` | `error` | Verbosity: `trace`, `debug`, `info`, `warn`, `error`, `off` |
 | `--autoinstall` |  | `false` | Before a run, install any plugin the config requests that is not yet installed |
 | `--hub-url` |  | `https://hub.grc.store` | grc.store hub base URL; the registry host is discovered from it |
+| `--require-signed-plugins` |  | `false` | Refuse local installs, and have `pvtr run` and `pvtr benchmark` refuse plugins that `plugins.json` does not record as signature-verified. It trusts `plugins.json`, so a hand-edited manifest passes |
 | `--help` | `-h` |  | Show help |
+
+## pvtr init
+
+Writes a starter config file with one target per plugin. It writes `./config.yml` unless you pass a path, and prints the config instead when the path is `-`. It never overwrites an existing file without `--force`.
+
+```bash
+pvtr init
+pvtr init --plugin openssf/github-repo --catalog osps-baseline --applicability maturity-1
+pvtr init ci/config.yml --force
+pvtr init - > config.yml
+```
+
+Targets come from `--plugin` when given, otherwise from the plugins installed in the binaries path, otherwise from the example plugin `openssf/github-repo`. A policy left out is written as a `<placeholder>` to fill in. Add the `vars` each plugin needs by hand; see the plugin's README.
+
+## pvtr config validate
+
+Checks the config that `pvtr run` would use and reports every problem it finds instead of stopping at the first. It does not run any plugin, and it exits `1` when there are errors.
+
+```bash
+pvtr config validate
+pvtr config validate -c ci/config.yml
+pvtr config validate --target my-repo
+```
+
+| Flag | Description |
+| --- | --- |
+| `--target` | Check only this target, plus the config as a whole |
+
+Errors are problems that stop or break a run: a missing or unparseable config, no targets, a target without a plugin, a plugin that is not installed, an empty policy, an unknown output, or a value still left as a `<placeholder>`. Warnings do not stop a run, such as the legacy `services` key or a plugin that autoinstall will install.
 
 ## pvtr run
 
